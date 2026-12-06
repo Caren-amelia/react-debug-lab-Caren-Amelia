@@ -20,6 +20,8 @@ Changed the style value to an object using double curly braces and camelCase pro
 2 | 02-CoursesFeeSummary.jsx:1 | Logic Error |finalfee does not match the declared variable name finalFee. |Changed it to {finalFee}.
 3 | 02-CoursesFeeSummary.jsx:1 | JSX Error | if...else was used directly inside JSX, where a JavaScript expression is expected. | Replaced it with a ternary expression: {isWeekend ? "Weekend" : "Weekday"}.
 
+## 03 - Enquiry Form
+
 # | Where (file: line) | Type | Why it is wrong | MyFix |
 
     |         |      |     |             |           |
@@ -29,3 +31,15 @@ Changed the style value to an object using double curly braces and camelCase pro
 2 | 03-EnquiryForm.jsx:7 | React Warning | The value prop makes the Course input read-only because no onChange handler is provided. | Replaced value with defaultValue to make the input editable.
 
 3 | 03-EnquiryForm.jsx:8 |Logic Error |The disabled="false" attribute still disables the button because JSX treats the attribute's presence as true. | Removed the disabled attribute so the button is enabled and clickable.
+
+## 04 - Student Portal Header 
+# | Where (file: line) | Type | Why it is wrong | MyFix |
+
+    |         |      |     |             |           |
+
+
+1 | 04-StudentPortalHeader.jsx:1 | JSX Error | The component name header starts with a lowercase letter. React treats lowercase JSX tags as HTML elements rather than custom components. | Changed header to Header.
+
+2 | 04-StudentPortalHeader.jsx:5 | Logic Error | The CourseList component contains JSX but does not return it, so the course list is not displayed. | Added a return statement before the <ul> element.
+
+

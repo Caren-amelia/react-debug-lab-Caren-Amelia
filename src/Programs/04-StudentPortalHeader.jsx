@@ -1,17 +1,20 @@
-function header() {
+function Header() {
 return <h1>AchieversIT Student Portal</h1>;
 }
 function CourseList() {
+    return(
 <ul>
 <li>React JS</li>
 <li>Node JS</li>
 <li>MongoDB</li>
-</ul>;
+</ul>
+);
 }
+
 function App() {
 return (
 <div>
-<header />
+<Header />
 <CourseList />
 </div>
 );
