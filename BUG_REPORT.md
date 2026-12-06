@@ -19,3 +19,13 @@
 Changed the style value to an object using double curly braces and camelCase properties.
 2 | 02-CoursesFeeSummary.jsx:1 | Logic Error |finalfee does not match the declared variable name finalFee. |Changed it to {finalFee}.
 3 | 02-CoursesFeeSummary.jsx:1 | JSX Error | if...else was used directly inside JSX, where a JavaScript expression is expected. | Replaced it with a ternary expression: {isWeekend ? "Weekend" : "Weekday"}.
+
+# | Where (file: line) | Type | Why it is wrong | MyFix |
+
+    |         |      |     |             |           |
+
+1 | 03-EnquiryForm.jsx: 4| React Warning | The for attribute was used instead of React's htmlFor attribute. | Wrapped the input inside the <label> element so clicking the label focuses the input.
+
+2 | 03-EnquiryForm.jsx:7 | React Warning | The value prop makes the Course input read-only because no onChange handler is provided. | Replaced value with defaultValue to make the input editable.
+
+3 | 03-EnquiryForm.jsx:8 |Logic Error |The disabled="false" attribute still disables the button because JSX treats the attribute's presence as true. | Removed the disabled attribute so the button is enabled and clickable.
