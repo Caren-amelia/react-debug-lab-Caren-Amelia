@@ -2,9 +2,9 @@ function ResultCard({ name, marks, pendingFees, isLoggedIn }) {
 const passed = marks >= 40;
 return (
 <div className="card">
-{isLoggedIn ? <h3>Welcome back, {name}!</h3>}
-{pendingFees && <p>You have ₹{pendingFees} pending fees</p>}
-<p className={passed && "pass"} style={{ color: passed ? "green" : "red" }}>
+{isLoggedIn ? <h3>Welcome back , {name}!:</h3> : <h3>Please log in</h3>}
+{pendingFees > 0 && <p>You have ₹{pendingFees} pending fees</p>}
+<p className={passed ? "pass" : "fail"} style={{ color: passed ? "green" : "red" }}>
 Result: {passed ? "Pass" : "Fail"}
 </p>
 </div>

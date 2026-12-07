@@ -128,3 +128,14 @@ Changed the style value to an object using double curly braces and camelCase pro
 2 | 12-ReusableList.jsx:27 | React Warning | Student names are used as keys, but Rahul appears twice, creating duplicate keys. | Changed keyField="name" to keyField="id" for students.
 
 3 | 12-ReusableList.jsx:31 | Runtime Error | The Batches list does not receive an items prop, so items.map() fails because items is undefined. |Passed an empty array: <List items={[]} keyField="id" labelField="name" />.
+
+
+## 13 - Results Cards
+# | Where (file: line) | Type | Why it is wrong | MyFix |
+
+    |               |      |     |             |           |
+1 | 13-ResultCard.jsx:5 | JSX Error | The ternary operator is incomplete because it does not specify what to display when isLoggedIn is false. | Added the logged-out message using : <h3>Please log in</h3>.
+
+2 | 13-ResultCard.jsx:7 | Logic Error | The && expression returns false when the student fails, instead of assigning the appropriate CSS class. | Changed it to className={passed ? "pass" : "fail"}.
+
+3 | 13-ResultCard.jsx:6 | Logic Error | When pendingFees is 0, the && expression renders a stray zero in the browser. | Changed the condition to pendingFees > 0 && ... so the fees line appears only when fees are pending.
