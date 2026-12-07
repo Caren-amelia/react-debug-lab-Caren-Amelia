@@ -51,3 +51,14 @@ Changed the style value to an object using double curly braces and camelCase pro
 1 |05-TrainerCard.jsx:8 | Runtime Error |The entire trainer object was rendered inside the <h3> element instead of displaying a specific property. | Changed {trainer} to {trainer.name}.
 
 2 | 05-TrainerCard.jsx:11 | JSX Error | The Badge component was called like a regular JavaScript function instead of being rendered as a React component.|Changed {Badge("Mentor")} to <Badge label="Mentor" />.  
+
+## 06 - Dashboard Layout
+# | Where       (file: line) | Type | Why it is wrong | MyFix |
+
+    |               |      |     |             |           |
+1 | 06-DashboardLayout.jsx:20 | JSX / Output Issue | The // comment syntax is not valid for comments inside JSX. | Changed it to {/* TO DO: add notifications here later */}.
+
+2 | 06-DashboardLayout.jsx:21 | Runtime Error | Sidebar uses .map() to display menu items, but a string was passed instead of an array. | Passed an array: menu={["Home", "Courses", "Results"]}.
+
+3 | 06-DashboardLayout.jsx:22 | JSX / Runtime Error | {Footer} references the function instead of rendering the Footer component. | Changed it to <Footer />.
+
