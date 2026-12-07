@@ -118,3 +118,13 @@ Changed the style value to an object using double curly braces and camelCase pro
 2 | 11-WeeklyTimetable.jsx:13 | Runtime Error | The .map() method cannot be used directly on an object. | Used Object.entries(timetable).map() to iterate through the key-value pairs.
 
 3 | 11-WeeklyTimetable.jsx:14 | React Warning | The mapped Fragment does not have a unique key. | Used <Fragment key={day}> to provide a unique key for each group.
+
+## 12 - Reusable List
+# | Where (file: line) | Type | Why it is wrong | MyFix |
+
+    |               |      |     |             |           |
+1 | 12-ReusableList.jsx:5 | React Warning | The key prop is placed on the <span> instead of the outermost mapped element, <li>. | Moved key={item[keyField]} to the <li> element.
+
+2 | 12-ReusableList.jsx:27 | React Warning | Student names are used as keys, but Rahul appears twice, creating duplicate keys. | Changed keyField="name" to keyField="id" for students.
+
+3 | 12-ReusableList.jsx:31 | Runtime Error | The Batches list does not receive an items prop, so items.map() fails because items is undefined. |Passed an empty array: <List items={[]} keyField="id" labelField="name" />.
