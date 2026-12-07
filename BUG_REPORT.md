@@ -32,42 +32,56 @@ Changed the style value to an object using double curly braces and camelCase pro
 
 3 | 03-EnquiryForm.jsx:8 |Logic Error |The disabled="false" attribute still disables the button because JSX treats the attribute's presence as true. | Removed the disabled attribute so the button is enabled and clickable.
 
-## 04 - Student Portal Header 
+## 04 - Student Portal Header
+
 # | Where (file: line) | Type | Why it is wrong | MyFix |
 
     |         |      |     |             |           |
-
 
 1 | 04-StudentPortalHeader.jsx:1 | JSX Error | The component name header starts with a lowercase letter. React treats lowercase JSX tags as HTML elements rather than custom components. | Changed header to Header.
 
 2 | 04-StudentPortalHeader.jsx:5 | Logic Error | The CourseList component contains JSX but does not return it, so the course list is not displayed. | Added a return statement before the <ul> element.
 
-
 ## 05 - Trainer Card
+
 # | Where (file: line) | Type | Why it is wrong | MyFix |
 
     |         |      |     |             |           |
 
 1 |05-TrainerCard.jsx:8 | Runtime Error |The entire trainer object was rendered inside the <h3> element instead of displaying a specific property. | Changed {trainer} to {trainer.name}.
 
-2 | 05-TrainerCard.jsx:11 | JSX Error | The Badge component was called like a regular JavaScript function instead of being rendered as a React component.|Changed {Badge("Mentor")} to <Badge label="Mentor" />.  
+2 | 05-TrainerCard.jsx:11 | JSX Error | The Badge component was called like a regular JavaScript function instead of being rendered as a React component.|Changed {Badge("Mentor")} to <Badge label="Mentor" />.
 
 ## 06 - Dashboard Layout
-# | Where       (file: line) | Type | Why it is wrong | MyFix |
+
+# | Where (file: line) | Type | Why it is wrong | MyFix |
 
     |               |      |     |             |           |
-1 | 06-DashboardLayout.jsx:20 | JSX / Output Issue | The // comment syntax is not valid for comments inside JSX. | Changed it to {/* TO DO: add notifications here later */}.
+
+1 | 06-DashboardLayout.jsx:20 | JSX / Output Issue | The // comment syntax is not valid for comments inside JSX. | Changed it to {/_ TO DO: add notifications here later _/}.
 
 2 | 06-DashboardLayout.jsx:21 | Runtime Error | Sidebar uses .map() to display menu items, but a string was passed instead of an array. | Passed an array: menu={["Home", "Courses", "Results"]}.
 
 3 | 06-DashboardLayout.jsx:22 | JSX / Runtime Error | {Footer} references the function instead of rendering the Footer component. | Changed it to <Footer />.
 
 ## 07 - Course Cards
-# | Where       (file: line) | Type | Why it is wrong | MyFix |
+
+# | Where (file: line) | Type | Why it is wrong | MyFix |
 
     |               |      |     |             |           |
+
 1 |07-CourseCard.jsx:1 | Props Error | React passes props as a single object, but the component expects three separate arguments. | Changed the parameters to function CourseCard({ name, duration, fee }).
 
 2 | 07-CourseCard.jsx:14 | Props Error | The prop is misspelled as duraton, so the component does not receive the expected duration value. | Changed duraton to duration.
 
 3 | 07-CourseCard.jsx:14 | Logic Error | The fee is passed as a string. This can cause incorrect results when adding the GST amount and can make .toFixed() fail | Changed fee="18999" to fee={18999}.
+
+## 08 - Attendance Panel
+
+# | Where (file: line) | Type | Why it is wrong | MyFix |
+
+    |               |      |     |             |           |
+
+1 | 08-AttendancePanel.jsx:5 | Logic Error | The Panel component receives children but does not render them, so the nested Greeting components are not displayed | Added {children} inside the panel's <div>.
+
+2 | 08-AttendancePanel.jsx:10 | Runtime Error | name.toUpperCase() fails when the name prop is missing because name is undefined. | Passed a name prop to the second Greeting: <Greeting name="Guest" role="Trainer" />.
