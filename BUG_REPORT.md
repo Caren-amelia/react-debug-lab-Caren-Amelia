@@ -148,3 +148,15 @@ Changed the style value to an object using double curly braces and camelCase pro
 
 2 | 14-CourseList.jsx:6 | Logic Error | An empty array [] is truthy in JavaScript, so !courses does not detect an empty courses list. | Changed the condition to `!courses courses.length === 0`.
 
+## 15 - Fee Status Badges
+# | Where (file: line) | Type | Why it is wrong | MyFix |
+
+    |               |      |     |             |           |
+1 | 15-StatusBadge.jsx: if condition ( line 2) | Assignment instead of comparison | status = "paid" assigns a value instead of checking it, so every badge is displayed as Paid. | Changed = to === to compare the status correctly.
+
+2 | 15-StatusBadge.jsx: className expression (line 9) | Operator precedence error | The class name expression evaluates incorrectly, so the correct badge colour class is not applied. | Added parentheses around the ternary condition to apply the correct class: badge red for overdue and badge orange for pending.
+
+Expected output:
+Priya – Paid (badge green)
+Rahul – Pending (badge orange)
+Anita – Overdue (badge red)
