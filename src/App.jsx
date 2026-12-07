@@ -1,4 +1,4 @@
-import Program from "./Programs/06-DashboardLayout.jsx";
+import Program from "./Programs/07-CourseCards.jsx";
 export default function App() {
   return <Program />;
 }

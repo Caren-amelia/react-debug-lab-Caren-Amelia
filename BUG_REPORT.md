@@ -62,3 +62,12 @@ Changed the style value to an object using double curly braces and camelCase pro
 
 3 | 06-DashboardLayout.jsx:22 | JSX / Runtime Error | {Footer} references the function instead of rendering the Footer component. | Changed it to <Footer />.
 
+## 07 - Course Cards
+# | Where       (file: line) | Type | Why it is wrong | MyFix |
+
+    |               |      |     |             |           |
+1 |07-CourseCard.jsx:1 | Props Error | React passes props as a single object, but the component expects three separate arguments. | Changed the parameters to function CourseCard({ name, duration, fee }).
+
+2 | 07-CourseCard.jsx:14 | Props Error | The prop is misspelled as duraton, so the component does not receive the expected duration value. | Changed duraton to duration.
+
+3 | 07-CourseCard.jsx:14 | Logic Error | The fee is passed as a string. This can cause incorrect results when adding the GST amount and can make .toFixed() fail | Changed fee="18999" to fee={18999}.
