@@ -107,3 +107,14 @@ Changed the style value to an object using double curly braces and camelCase pro
 2 | 10-StudentRankList.jsx:11 | React Warning | The mapped list items do not have unique key props. | Added key={s.id} to each <li> element.
 
 3 | 10-StudentRankList.jsx:20 | Logic Error | The map() callback uses curly braces without a return, so the <li> elements are not rendered. | Added return before the <li> element.
+
+
+## 11 - Weekly TimeTable
+# | Where (file: line) | Type | Why it is wrong | MyFix |
+
+    |               |      |     |             |           |
+1 | 11-WeeklyTimetable.jsx:9 | Logic Error | The timetable is an object, so it does not have a .length property. | Used Object.keys(timetable).length to count the weekdays.
+
+2 | 11-WeeklyTimetable.jsx:13 | Runtime Error | The .map() method cannot be used directly on an object. | Used Object.entries(timetable).map() to iterate through the key-value pairs.
+
+3 | 11-WeeklyTimetable.jsx:14 | React Warning | The mapped Fragment does not have a unique key. | Used <Fragment key={day}> to provide a unique key for each group.
