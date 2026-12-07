@@ -43,3 +43,11 @@ Changed the style value to an object using double curly braces and camelCase pro
 2 | 04-StudentPortalHeader.jsx:5 | Logic Error | The CourseList component contains JSX but does not return it, so the course list is not displayed. | Added a return statement before the <ul> element.
 
 
+## 05 - Trainer Card
+# | Where (file: line) | Type | Why it is wrong | MyFix |
+
+    |         |      |     |             |           |
+
+1 |05-TrainerCard.jsx:8 | Runtime Error |The entire trainer object was rendered inside the <h3> element instead of displaying a specific property. | Changed {trainer} to {trainer.name}.
+
+2 | 05-TrainerCard.jsx:11 | JSX Error | The Badge component was called like a regular JavaScript function instead of being rendered as a React component.|Changed {Badge("Mentor")} to <Badge label="Mentor" />.  
