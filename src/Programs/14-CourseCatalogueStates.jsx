@@ -1,8 +1,8 @@
 function CourseList({ loading, courses }) {
 if (loading) {
-<p>Loading courses…</p>;
+ return <p>Loading courses…</p>;
 }
-if (!courses) {
+if (!courses || courses.length === 0) {
 return <p>No courses found.</p>;
 }
 return (

@@ -139,3 +139,12 @@ Changed the style value to an object using double curly braces and camelCase pro
 2 | 13-ResultCard.jsx:7 | Logic Error | The && expression returns false when the student fails, instead of assigning the appropriate CSS class. | Changed it to className={passed ? "pass" : "fail"}.
 
 3 | 13-ResultCard.jsx:6 | Logic Error | When pendingFees is 0, the && expression renders a stray zero in the browser. | Changed the condition to pendingFees > 0 && ... so the fees line appears only when fees are pending.
+
+## 14 - Courses Catalogue States 
+# | Where (file: line) | Type | Why it is wrong | MyFix |
+
+    |               |      |     |             |           |
+1 | 14-CourseList.jsx:3 | Logic Error | The loading condition creates JSX but does not return it, so the loading message is not displayed. | Added return before <p>Loading courses…</p>.
+
+2 | 14-CourseList.jsx:6 | Logic Error | An empty array [] is truthy in JavaScript, so !courses does not detect an empty courses list. | Changed the condition to `!courses courses.length === 0`.
+
