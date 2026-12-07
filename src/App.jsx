@@ -1,4 +1,4 @@
-import Program from "./Programs/08-AttendancePanel.jsx";
+import Program from "./Programs/09-StudentProfile.jsx";
 export default function App() {
   return <Program />;
 }

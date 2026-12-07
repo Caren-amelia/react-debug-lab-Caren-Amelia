@@ -85,3 +85,13 @@ Changed the style value to an object using double curly braces and camelCase pro
 1 | 08-AttendancePanel.jsx:5 | Logic Error | The Panel component receives children but does not render them, so the nested Greeting components are not displayed | Added {children} inside the panel's <div>.
 
 2 | 08-AttendancePanel.jsx:10 | Runtime Error | name.toUpperCase() fails when the name prop is missing because name is undefined. | Passed a name prop to the second Greeting: <Greeting name="Guest" role="Trainer" />.
+
+## 09 - Student Profile
+# | Where (file: line) | Type | Why it is wrong | MyFix |
+
+    |               |      |     |             |           |
+
+
+1 | 09-ProfileCard.jsx:15 | Props Error | The Profile component expects name, city, and age, but the Priya object was passed as a single student prop. | Used the spread operator: <Profile {...priya} />.
+
+2 | 09-ProfileCard.jsx:16 | Logic Error | Rahul's age was passed as a string ("21"). Adding 1 could produce 211 instead of 22. | Passed age as a number: age={21}.
